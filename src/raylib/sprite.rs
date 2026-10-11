@@ -84,17 +84,17 @@ impl Sprite {
         d.draw_texture_pro(texture, new_sprite.src_rect, dest_rect, Vector2::zero(), 0.0, tint);
     }
 
-    pub const fn create_sequence_of_sprites<const N: usize>(
+    pub const fn create_sequence_of_sprites<const NUMBER_OF_SPRITES: usize>(
         start_x: i32,
         start_y: i32,
         width: i32,
         height: i32,
-    ) -> [Sprite; N] {
+    ) -> [Sprite; NUMBER_OF_SPRITES] {
 
-        let mut sprites = [EMPTY; N];
+        let mut sprites = [EMPTY; NUMBER_OF_SPRITES];
 
         let mut i = 0;
-        while i < N {
+        while i < NUMBER_OF_SPRITES {
             let sprite = Sprite::new(start_x + (i as i32 * width), start_y, width, height);
             sprites[i] = sprite;
             i += 1;
