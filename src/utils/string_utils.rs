@@ -58,9 +58,11 @@ pub fn draw_string_centered_on_pos(
     spacing: f32,
     color: Color,
 ) {
+    const HALF_VEC: Vector2 = Vector2 { x: 2.0, y: 2.0 };
+
     let size_of_string = font.measure_text(string, font_size, spacing);
 
-    let draw_pos = pos - (size_of_string / 2.0);
+    let draw_pos = pos - (size_of_string / HALF_VEC);
 
     d.draw_text_ex(font, string, draw_pos, font_size, spacing, color);
 }
@@ -102,12 +104,12 @@ impl StringSinWave {
             // get the x position first
             let x = self.pos.x + ch_size.x * i as f32;
 
-            // calculate what to use for the sin() function based on the speed of the wave, 
-            // the current time, and the current char. time * speed will give a base offset, adding the 
+            // calculate what to use for the sin() function based on the speed of the wave,
+            // the current time, and the current char. time * speed will give a base offset, adding the
             // offset based on char will give a smooth wave over that
             let sin_offset = time_elapsed * self.wave_speed + i as f32 * self.sin_offset_per_character;
 
-            // get the final y offset by taking the sin of the sin offset, and multiplying it by 
+            // get the final y offset by taking the sin of the sin offset, and multiplying it by
             // what the wave height is set at (changed by how far the timer has progressed, moving
             // toward the center over time)
             let y_offset = sin_offset.sin() * (self.max_wave_height * amplitude_as_per_progress);

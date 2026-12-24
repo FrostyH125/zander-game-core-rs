@@ -1,4 +1,4 @@
-use raylib::prelude::{MouseButton::*, *};
+use raylib::{RaylibHandle, ffi::MouseButton::{MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT}, math::Vector2};
 
 pub struct InputState {
     pub mouse_pos: Vector2,
@@ -61,7 +61,9 @@ impl InputState {
         self.middle_stopped_dragging_this_frame = false;
         
         // get mouse pos
-        self.mouse_pos = rl.get_mouse_position() / camera_zoom;
+        let raw_mouse_pos = rl.get_mouse_position();
+        self.mouse_pos.x = raw_mouse_pos.x / camera_zoom;
+        self.mouse_pos.y = raw_mouse_pos.y / camera_zoom;
 
         // handle left mouse button
         self.left_currently_held = rl.is_mouse_button_down(MOUSE_BUTTON_LEFT);
